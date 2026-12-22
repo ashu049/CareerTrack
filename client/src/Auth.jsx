@@ -3,7 +3,7 @@ import { useState } from 'react'
 import axios from 'axios'
 import './Auth.css'
 
-const API_URL = 'http://localhost:5000/api/auth'
+const API_URL = 'https://careertrack-api-57uc.onrender.com/api/auth'
 
 function Auth({ onAuthSuccess }) {
   const [isSignup, setIsSignup] = useState(false)

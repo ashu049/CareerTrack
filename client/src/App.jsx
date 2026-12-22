@@ -4,7 +4,7 @@ import axios from 'axios'
 import Auth from './Auth'
 import './App.css'
 
-const API_URL = 'http://localhost:5000/api/applications'
+const API_URL = 'https://careertrack-api-57uc.onrender.com/api/applications'
 
 function App() {
   const [token, setToken] = useState(
