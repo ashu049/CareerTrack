@@ -9,7 +9,14 @@ const authRoutes = require('./routes/authRoutes')
 
 const app = express()
 
-app.use(cors())
+// Allow requests from the deployed Vercel frontend
+app.use(cors({
+  origin: 'https://career-track-psi-eight.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}))
+
 app.use(express.json())
 
 // Log every incoming request
