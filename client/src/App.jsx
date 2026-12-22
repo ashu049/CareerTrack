@@ -28,7 +28,7 @@ function App() {
   const [location, setLocation] = useState('')
   const [status, setStatus] = useState('Applied')
 
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(token))
   const [error, setError] = useState('')
 
   const [darkMode, setDarkMode] = useState(
@@ -74,10 +74,7 @@ function App() {
 
   // Fetch logged-in user's applications
   useEffect(() => {
-    if (!token) {
-      setLoading(false)
-      return
-    }
+    if (!token) return
 
     const fetchApplications = async () => {
       setLoading(true)
@@ -124,7 +121,7 @@ function App() {
       setLocation('')
       setStatus('Applied')
       setShowForm(false)
-    } catch (err) {
+    } catch {
       setError('Unable to add application.')
     }
   }
@@ -139,7 +136,7 @@ function App() {
       setApplications(prev =>
         prev.filter(app => app._id !== id)
       )
-    } catch (err) {
+    } catch {
       setError('Unable to delete application.')
     }
   }
@@ -160,7 +157,7 @@ function App() {
           app._id === id ? response.data : app
         )
       )
-    } catch (err) {
+    } catch {
       setError('Unable to update application status.')
     }
   }
